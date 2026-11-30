@@ -7,6 +7,7 @@ import com.rixl.sdk.billing.v1.bandwidthusage.BandwidthUsageRequestBuilder;
 import com.rixl.sdk.billing.v1.checkout.CheckoutRequestBuilder;
 import com.rixl.sdk.billing.v1.config.ConfigRequestBuilder;
 import com.rixl.sdk.billing.v1.contactsales.ContactSalesRequestBuilder;
+import com.rixl.sdk.billing.v1.entitlements.EntitlementsRequestBuilder;
 import com.rixl.sdk.billing.v1.invoices.InvoicesRequestBuilder;
 import com.rixl.sdk.billing.v1.paymentmethods.PaymentMethodsRequestBuilder;
 import com.rixl.sdk.billing.v1.plans.PlansRequestBuilder;
@@ -60,6 +61,14 @@ public class V1RequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ContactSalesRequestBuilder contactSales() {
         return new ContactSalesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The entitlements property
+     * @return a {@link EntitlementsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public EntitlementsRequestBuilder entitlements() {
+        return new EntitlementsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The invoices property

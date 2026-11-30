@@ -8,8 +8,10 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
+import com.rixl.sdk.media.v1.projects.item.videos.item.subtitles.generate.GenerateRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.subtitles.item.WithSubtitleItemRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.subtitles.language.LanguageRequestBuilder;
+import com.rixl.sdk.media.v1.projects.item.videos.item.subtitles.translate.TranslateRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.subtitles.upload.UploadRequestBuilder;
 import com.rixl.sdk.models.Error;
 import com.rixl.sdk.models.google.protobuf.Empty;
@@ -23,12 +25,28 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SubtitlesRequestBuilder extends BaseRequestBuilder {
     /**
+     * The generate property
+     * @return a {@link GenerateRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public GenerateRequestBuilder generate() {
+        return new GenerateRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
      * The language property
      * @return a {@link LanguageRequestBuilder}
      */
     @jakarta.annotation.Nonnull
     public LanguageRequestBuilder language() {
         return new LanguageRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The translate property
+     * @return a {@link TranslateRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public TranslateRequestBuilder translate() {
+        return new TranslateRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The upload property

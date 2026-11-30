@@ -37,44 +37,51 @@ public class RotateRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * RotateApiKey
+     * @param body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
      * @return a {@link RotateApiKeyResponse}
      * @throws Error When receiving a 4XX or 5XX status code
      */
     @jakarta.annotation.Nullable
-    public RotateApiKeyResponse post() {
-        return post(null);
+    public RotateApiKeyResponse post(@jakarta.annotation.Nonnull final RotatePostRequestBody body) {
+        return post(body, null);
     }
     /**
      * RotateApiKey
+     * @param body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RotateApiKeyResponse}
      * @throws Error When receiving a 4XX or 5XX status code
      */
     @jakarta.annotation.Nullable
-    public RotateApiKeyResponse post(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
-        final RequestInformation requestInfo = toPostRequestInformation(requestConfiguration);
+    public RotateApiKeyResponse post(@jakarta.annotation.Nonnull final RotatePostRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+        Objects.requireNonNull(body);
+        final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("XXX", Error::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, RotateApiKeyResponse::createFromDiscriminatorValue);
     }
     /**
      * RotateApiKey
+     * @param body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
-    public RequestInformation toPostRequestInformation() {
-        return toPostRequestInformation(null);
+    public RequestInformation toPostRequestInformation(@jakarta.annotation.Nonnull final RotatePostRequestBody body) {
+        return toPostRequestInformation(body, null);
     }
     /**
      * RotateApiKey
+     * @param body An empty body replaces the secret immediately and every earlier secret stops working. overlap_seconds stages the rotation instead: the current secret keeps working until the deadline, and staging again while an overlap is active fails. replace_pending reissues the new secret during an active overlap without moving or extending the previous secret&apos;s deadline.rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
-    public RequestInformation toPostRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public RequestInformation toPostRequestInformation(@jakarta.annotation.Nonnull final RotatePostRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+        Objects.requireNonNull(body);
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.POST, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, PostRequestConfiguration::new);
         requestInfo.headers.tryAdd("Accept", "application/json");
+        requestInfo.setContentFromParsable(requestAdapter, "application/json", body);
         return requestInfo;
     }
     /**

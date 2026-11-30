@@ -14,9 +14,17 @@ public class Subtitle implements Parsable {
      */
     private SubtitleFormat format;
     /**
+     * The has_word_timing property
+     */
+    private Boolean hasWordTiming;
+    /**
      * The id property
      */
     private String id;
+    /**
+     * The karaoke_vtt_path property
+     */
+    private String karaokeVttPath;
     /**
      * The label property
      */
@@ -34,6 +42,10 @@ public class Subtitle implements Parsable {
      */
     private String vttPath;
     /**
+     * The words_path property
+     */
+    private String wordsPath;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link Subtitle}
@@ -49,13 +61,16 @@ public class Subtitle implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("format", (n) -> { this.setFormat(n.getEnumValue(SubtitleFormat::forValue)); });
+        deserializerMap.put("has_word_timing", (n) -> { this.setHasWordTiming(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("karaoke_vtt_path", (n) -> { this.setKaraokeVttPath(n.getStringValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("language_code", (n) -> { this.setLanguageCode(n.getStringValue()); });
         deserializerMap.put("video_id", (n) -> { this.setVideoId(n.getStringValue()); });
         deserializerMap.put("vtt_path", (n) -> { this.setVttPath(n.getStringValue()); });
+        deserializerMap.put("words_path", (n) -> { this.setWordsPath(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -67,12 +82,28 @@ public class Subtitle implements Parsable {
         return this.format;
     }
     /**
+     * Gets the has_word_timing property value. The has_word_timing property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasWordTiming() {
+        return this.hasWordTiming;
+    }
+    /**
      * Gets the id property value. The id property
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
+    }
+    /**
+     * Gets the karaoke_vtt_path property value. The karaoke_vtt_path property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getKaraokeVttPath() {
+        return this.karaokeVttPath;
     }
     /**
      * Gets the label property value. The label property
@@ -107,17 +138,28 @@ public class Subtitle implements Parsable {
         return this.vttPath;
     }
     /**
+     * Gets the words_path property value. The words_path property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getWordsPath() {
+        return this.wordsPath;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeEnumValue("format", this.getFormat());
+        writer.writeBooleanValue("has_word_timing", this.getHasWordTiming());
         writer.writeStringValue("id", this.getId());
+        writer.writeStringValue("karaoke_vtt_path", this.getKaraokeVttPath());
         writer.writeStringValue("label", this.getLabel());
         writer.writeStringValue("language_code", this.getLanguageCode());
         writer.writeStringValue("video_id", this.getVideoId());
         writer.writeStringValue("vtt_path", this.getVttPath());
+        writer.writeStringValue("words_path", this.getWordsPath());
     }
     /**
      * Sets the format property value. The format property
@@ -127,11 +169,25 @@ public class Subtitle implements Parsable {
         this.format = value;
     }
     /**
+     * Sets the has_word_timing property value. The has_word_timing property
+     * @param value Value to set for the has_word_timing property.
+     */
+    public void setHasWordTiming(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasWordTiming = value;
+    }
+    /**
      * Sets the id property value. The id property
      * @param value Value to set for the id property.
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the karaoke_vtt_path property value. The karaoke_vtt_path property
+     * @param value Value to set for the karaoke_vtt_path property.
+     */
+    public void setKaraokeVttPath(@jakarta.annotation.Nullable final String value) {
+        this.karaokeVttPath = value;
     }
     /**
      * Sets the label property value. The label property
@@ -160,5 +216,12 @@ public class Subtitle implements Parsable {
      */
     public void setVttPath(@jakarta.annotation.Nullable final String value) {
         this.vttPath = value;
+    }
+    /**
+     * Sets the words_path property value. The words_path property
+     * @param value Value to set for the words_path property.
+     */
+    public void setWordsPath(@jakarta.annotation.Nullable final String value) {
+        this.wordsPath = value;
     }
 }

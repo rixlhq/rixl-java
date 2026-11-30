@@ -22,6 +22,10 @@ public class Plan implements Parsable {
      */
     private String description;
     /**
+     * The entitlements property
+     */
+    private PlanEntitlements entitlements;
+    /**
      * A JSON object whose property values may be any JSON value.
      */
     private Struct features;
@@ -100,6 +104,14 @@ public class Plan implements Parsable {
         return this.description;
     }
     /**
+     * Gets the entitlements property value. The entitlements property
+     * @return a {@link PlanEntitlements}
+     */
+    @jakarta.annotation.Nullable
+    public PlanEntitlements getEntitlements() {
+        return this.entitlements;
+    }
+    /**
      * Gets the features property value. A JSON object whose property values may be any JSON value.
      * @return a {@link Struct}
      */
@@ -113,10 +125,11 @@ public class Plan implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("active", (n) -> { this.setActive(n.getBooleanValue()); });
         deserializerMap.put("currency", (n) -> { this.setCurrency(n.getStringValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("entitlements", (n) -> { this.setEntitlements(n.getObjectValue(PlanEntitlements::createFromDiscriminatorValue)); });
         deserializerMap.put("features", (n) -> { this.setFeatures(n.getObjectValue(Struct::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("interval", (n) -> { this.setInterval(n.getStringValue()); });
@@ -219,6 +232,7 @@ public class Plan implements Parsable {
         writer.writeBooleanValue("active", this.getActive());
         writer.writeStringValue("currency", this.getCurrency());
         writer.writeStringValue("description", this.getDescription());
+        writer.writeObjectValue("entitlements", this.getEntitlements());
         writer.writeObjectValue("features", this.getFeatures());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("interval", this.getInterval());
@@ -251,6 +265,13 @@ public class Plan implements Parsable {
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
+    }
+    /**
+     * Sets the entitlements property value. The entitlements property
+     * @param value Value to set for the entitlements property.
+     */
+    public void setEntitlements(@jakarta.annotation.Nullable final PlanEntitlements value) {
+        this.entitlements = value;
     }
     /**
      * Sets the features property value. A JSON object whose property values may be any JSON value.

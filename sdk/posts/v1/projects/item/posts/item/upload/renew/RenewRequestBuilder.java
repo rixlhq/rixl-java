@@ -1,0 +1,96 @@
+package com.rixl.sdk.posts.v1.projects.item.posts.item.upload.renew;
+
+import com.microsoft.kiota.BaseRequestBuilder;
+import com.microsoft.kiota.BaseRequestConfiguration;
+import com.microsoft.kiota.HttpMethod;
+import com.microsoft.kiota.RequestAdapter;
+import com.microsoft.kiota.RequestInformation;
+import com.microsoft.kiota.RequestOption;
+import com.microsoft.kiota.serialization.Parsable;
+import com.microsoft.kiota.serialization.ParsableFactory;
+import com.rixl.sdk.models.Error;
+import com.rixl.sdk.models.posts.v1.PostUpload;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+/**
+ * Builds and executes requests for operations under /posts/v1/projects/{project_id}/posts/{post_id}/upload/renew
+ */
+@jakarta.annotation.Generated("com.microsoft.kiota")
+public class RenewRequestBuilder extends BaseRequestBuilder {
+    /**
+     * Instantiates a new {@link RenewRequestBuilder} and sets the default values.
+     * @param pathParameters Path parameters for the request
+     * @param requestAdapter The request adapter to use to execute the requests.
+     */
+    public RenewRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
+        super(requestAdapter, "{+baseurl}/posts/v1/projects/{project_id}/posts/{post_id}/upload/renew", pathParameters);
+    }
+    /**
+     * Instantiates a new {@link RenewRequestBuilder} and sets the default values.
+     * @param rawUrl The raw URL to use for the request builder.
+     * @param requestAdapter The request adapter to use to execute the requests.
+     */
+    public RenewRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
+        super(requestAdapter, "{+baseurl}/posts/v1/projects/{project_id}/posts/{post_id}/upload/renew", rawUrl);
+    }
+    /**
+     * RenewPostUpload issues new upload URLs for a post whose earlier URLs expired or were interrupted. The post, its media and object keys are unchanged.
+     * @return a {@link PostUpload}
+     * @throws Error When receiving a 4XX or 5XX status code
+     */
+    @jakarta.annotation.Nullable
+    public PostUpload post() {
+        return post(null);
+    }
+    /**
+     * RenewPostUpload issues new upload URLs for a post whose earlier URLs expired or were interrupted. The post, its media and object keys are unchanged.
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @return a {@link PostUpload}
+     * @throws Error When receiving a 4XX or 5XX status code
+     */
+    @jakarta.annotation.Nullable
+    public PostUpload post(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+        final RequestInformation requestInfo = toPostRequestInformation(requestConfiguration);
+        final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
+        errorMapping.put("XXX", Error::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, PostUpload::createFromDiscriminatorValue);
+    }
+    /**
+     * RenewPostUpload issues new upload URLs for a post whose earlier URLs expired or were interrupted. The post, its media and object keys are unchanged.
+     * @return a {@link RequestInformation}
+     */
+    @jakarta.annotation.Nonnull
+    public RequestInformation toPostRequestInformation() {
+        return toPostRequestInformation(null);
+    }
+    /**
+     * RenewPostUpload issues new upload URLs for a post whose earlier URLs expired or were interrupted. The post, its media and object keys are unchanged.
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @return a {@link RequestInformation}
+     */
+    @jakarta.annotation.Nonnull
+    public RequestInformation toPostRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+        final RequestInformation requestInfo = new RequestInformation(HttpMethod.POST, urlTemplate, pathParameters);
+        requestInfo.configure(requestConfiguration, PostRequestConfiguration::new);
+        requestInfo.headers.tryAdd("Accept", "application/json");
+        return requestInfo;
+    }
+    /**
+     * Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
+     * @param rawUrl The raw URL to use for the request builder.
+     * @return a {@link RenewRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public RenewRequestBuilder withUrl(@jakarta.annotation.Nonnull final String rawUrl) {
+        Objects.requireNonNull(rawUrl);
+        return new RenewRequestBuilder(rawUrl, requestAdapter);
+    }
+    /**
+     * Configuration for the request such as headers, query parameters, and middleware options.
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public class PostRequestConfiguration extends BaseRequestConfiguration {
+    }
+}

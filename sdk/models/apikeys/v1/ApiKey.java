@@ -42,6 +42,10 @@ public class ApiKey implements Parsable {
      */
     private java.util.List<String> policyIds;
     /**
+     * When the previous secret stops working. Unset unless a staged rotation overlap is active.
+     */
+    private OffsetDateTime previousSecretExpiresAt;
+    /**
      * The project_id property
      */
     private String projectId;
@@ -53,6 +57,14 @@ public class ApiKey implements Parsable {
      * The secret property
      */
     private String secret;
+    /**
+     * When the current secret was issued by a rotation. Unset if the key was never rotated.
+     */
+    private OffsetDateTime secretRotatedAt;
+    /**
+     * Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+     */
+    private SecretState secretState;
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
@@ -85,7 +97,7 @@ public class ApiKey implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("created_at", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("expiring_at", (n) -> { this.setExpiringAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -94,9 +106,12 @@ public class ApiKey implements Parsable {
         deserializerMap.put("org_id", (n) -> { this.setOrgId(n.getStringValue()); });
         deserializerMap.put("permissions", (n) -> { this.setPermissions(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("policy_ids", (n) -> { this.setPolicyIds(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("previous_secret_expires_at", (n) -> { this.setPreviousSecretExpiresAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("project_id", (n) -> { this.setProjectId(n.getStringValue()); });
         deserializerMap.put("project_name", (n) -> { this.setProjectName(n.getStringValue()); });
         deserializerMap.put("secret", (n) -> { this.setSecret(n.getStringValue()); });
+        deserializerMap.put("secret_rotated_at", (n) -> { this.setSecretRotatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("secret_state", (n) -> { this.setSecretState(n.getEnumValue(SecretState::forValue)); });
         return deserializerMap;
     }
     /**
@@ -148,6 +163,14 @@ public class ApiKey implements Parsable {
         return this.policyIds;
     }
     /**
+     * Gets the previous_secret_expires_at property value. When the previous secret stops working. Unset unless a staged rotation overlap is active.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getPreviousSecretExpiresAt() {
+        return this.previousSecretExpiresAt;
+    }
+    /**
      * Gets the project_id property value. The project_id property
      * @return a {@link String}
      */
@@ -172,6 +195,22 @@ public class ApiKey implements Parsable {
         return this.secret;
     }
     /**
+     * Gets the secret_rotated_at property value. When the current secret was issued by a rotation. Unset if the key was never rotated.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getSecretRotatedAt() {
+        return this.secretRotatedAt;
+    }
+    /**
+     * Gets the secret_state property value. Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+     * @return a {@link SecretState}
+     */
+    @jakarta.annotation.Nullable
+    public SecretState getSecretState() {
+        return this.secretState;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -185,9 +224,12 @@ public class ApiKey implements Parsable {
         writer.writeStringValue("org_id", this.getOrgId());
         writer.writeCollectionOfPrimitiveValues("permissions", this.getPermissions());
         writer.writeCollectionOfPrimitiveValues("policy_ids", this.getPolicyIds());
+        writer.writeOffsetDateTimeValue("previous_secret_expires_at", this.getPreviousSecretExpiresAt());
         writer.writeStringValue("project_id", this.getProjectId());
         writer.writeStringValue("project_name", this.getProjectName());
         writer.writeStringValue("secret", this.getSecret());
+        writer.writeOffsetDateTimeValue("secret_rotated_at", this.getSecretRotatedAt());
+        writer.writeEnumValue("secret_state", this.getSecretState());
     }
     /**
      * Sets the created_at property value. A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
@@ -246,6 +288,13 @@ public class ApiKey implements Parsable {
         this.policyIds = value;
     }
     /**
+     * Sets the previous_secret_expires_at property value. When the previous secret stops working. Unset unless a staged rotation overlap is active.
+     * @param value Value to set for the previous_secret_expires_at property.
+     */
+    public void setPreviousSecretExpiresAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.previousSecretExpiresAt = value;
+    }
+    /**
      * Sets the project_id property value. The project_id property
      * @param value Value to set for the project_id property.
      */
@@ -265,5 +314,19 @@ public class ApiKey implements Parsable {
      */
     public void setSecret(@jakarta.annotation.Nullable final String value) {
         this.secret = value;
+    }
+    /**
+     * Sets the secret_rotated_at property value. When the current secret was issued by a rotation. Unset if the key was never rotated.
+     * @param value Value to set for the secret_rotated_at property.
+     */
+    public void setSecretRotatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.secretRotatedAt = value;
+    }
+    /**
+     * Sets the secret_state property value. Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+     * @param value Value to set for the secret_state property.
+     */
+    public void setSecretState(@jakarta.annotation.Nullable final SecretState value) {
+        this.secretState = value;
     }
 }

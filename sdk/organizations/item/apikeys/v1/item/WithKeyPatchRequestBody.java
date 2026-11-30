@@ -26,6 +26,10 @@ public class WithKeyPatchRequestBody implements Parsable {
      */
     private Boolean replacePolicies;
     /**
+     * Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+     */
+    private Boolean retirePreviousSecret;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link WithKeyPatchRequestBody}
@@ -49,11 +53,12 @@ public class WithKeyPatchRequestBody implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("expiring_at", (n) -> { this.setExpiringAt(n.getObjectValue(Timestamp::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("policy_ids", (n) -> { this.setPolicyIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("replace_policies", (n) -> { this.setReplacePolicies(n.getBooleanValue()); });
+        deserializerMap.put("retire_previous_secret", (n) -> { this.setRetirePreviousSecret(n.getBooleanValue()); });
         return deserializerMap;
     }
     /**
@@ -81,6 +86,14 @@ public class WithKeyPatchRequestBody implements Parsable {
         return this.replacePolicies;
     }
     /**
+     * Gets the retire_previous_secret property value. Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getRetirePreviousSecret() {
+        return this.retirePreviousSecret;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -90,6 +103,7 @@ public class WithKeyPatchRequestBody implements Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeCollectionOfPrimitiveValues("policy_ids", this.getPolicyIds());
         writer.writeBooleanValue("replace_policies", this.getReplacePolicies());
+        writer.writeBooleanValue("retire_previous_secret", this.getRetirePreviousSecret());
     }
     /**
      * Sets the expiring_at property value. The expiring_at property
@@ -118,5 +132,12 @@ public class WithKeyPatchRequestBody implements Parsable {
      */
     public void setReplacePolicies(@jakarta.annotation.Nullable final Boolean value) {
         this.replacePolicies = value;
+    }
+    /**
+     * Sets the retire_previous_secret property value. Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+     * @param value Value to set for the retire_previous_secret property.
+     */
+    public void setRetirePreviousSecret(@jakarta.annotation.Nullable final Boolean value) {
+        this.retirePreviousSecret = value;
     }
 }

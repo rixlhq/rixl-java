@@ -7,6 +7,9 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+/**
+ * VideoUpload carries the upload URLs for a video and its poster. On renewal a URL is empty when that object has already been received.
+ */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class VideoUpload implements Parsable {
     /**
