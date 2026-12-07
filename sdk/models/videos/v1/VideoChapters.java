@@ -13,6 +13,10 @@ public class VideoChapters implements Parsable {
      */
     private java.util.List<Chapter> chapters;
     /**
+     * Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+     */
+    private String revision;
+    /**
      * The video_id property
      */
     private String videoId;
@@ -40,10 +44,19 @@ public class VideoChapters implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("chapters", (n) -> { this.setChapters(n.getCollectionOfObjectValues(Chapter::createFromDiscriminatorValue)); });
+        deserializerMap.put("revision", (n) -> { this.setRevision(n.getStringValue()); });
         deserializerMap.put("video_id", (n) -> { this.setVideoId(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the revision property value. Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getRevision() {
+        return this.revision;
     }
     /**
      * Gets the video_id property value. The video_id property
@@ -60,6 +73,7 @@ public class VideoChapters implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("chapters", this.getChapters());
+        writer.writeStringValue("revision", this.getRevision());
         writer.writeStringValue("video_id", this.getVideoId());
     }
     /**
@@ -68,6 +82,13 @@ public class VideoChapters implements Parsable {
      */
     public void setChapters(@jakarta.annotation.Nullable final java.util.List<Chapter> value) {
         this.chapters = value;
+    }
+    /**
+     * Sets the revision property value. Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+     * @param value Value to set for the revision property.
+     */
+    public void setRevision(@jakarta.annotation.Nullable final String value) {
+        this.revision = value;
     }
     /**
      * Sets the video_id property value. The video_id property

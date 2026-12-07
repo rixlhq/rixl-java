@@ -39,7 +39,7 @@ public class ChaptersRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ChaptersRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*,expected_revision*}", pathParameters);
     }
     /**
      * Instantiates a new {@link ChaptersRequestBuilder} and sets the default values.
@@ -47,7 +47,7 @@ public class ChaptersRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ChaptersRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/media/v1/projects/{project_id}/videos/{video_id}/chapters{?chapters%2Estart_time_sec*,chapters%2Etitle*,expected_revision*}", rawUrl);
     }
     /**
      * UpdateVideoChapters
@@ -202,6 +202,11 @@ public class ChaptersRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public String chaptersTitle;
         /**
+         * Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+         */
+        @jakarta.annotation.Nullable
+        public String expectedRevision;
+        /**
          * Extracts the query parameters into a map for the URI template parsing.
          * @return a {@link Map<String, Object>}
          */
@@ -210,6 +215,7 @@ public class ChaptersRequestBuilder extends BaseRequestBuilder {
             final Map<String, Object> allQueryParams = new HashMap();
             allQueryParams.put("chapters%2Estart_time_sec", chaptersStartTimeSec);
             allQueryParams.put("chapters%2Etitle", chaptersTitle);
+            allQueryParams.put("expected_revision", expectedRevision);
             return allQueryParams;
         }
     }
