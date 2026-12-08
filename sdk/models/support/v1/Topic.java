@@ -17,6 +17,10 @@ public class Topic implements Parsable {
      */
     private String description;
     /**
+     * The essential property
+     */
+    private Boolean essential;
+    /**
      * The id property
      */
     private String id;
@@ -63,14 +67,23 @@ public class Topic implements Parsable {
         return this.description;
     }
     /**
+     * Gets the essential property value. The essential property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getEssential() {
+        return this.essential;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("category_id", (n) -> { this.setCategoryId(n.getStringValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("essential", (n) -> { this.setEssential(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("resolution_url", (n) -> { this.setResolutionUrl(n.getStringValue()); });
@@ -126,6 +139,7 @@ public class Topic implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("category_id", this.getCategoryId());
         writer.writeStringValue("description", this.getDescription());
+        writer.writeBooleanValue("essential", this.getEssential());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("resolution_url", this.getResolutionUrl());
@@ -145,6 +159,13 @@ public class Topic implements Parsable {
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
+    }
+    /**
+     * Sets the essential property value. The essential property
+     * @param value Value to set for the essential property.
+     */
+    public void setEssential(@jakarta.annotation.Nullable final Boolean value) {
+        this.essential = value;
     }
     /**
      * Sets the id property value. The id property
