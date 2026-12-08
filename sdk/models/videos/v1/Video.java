@@ -20,11 +20,15 @@ public class Video implements Parsable {
      */
     private String codec;
     /**
+     * The dash_url property
+     */
+    private String dashUrl;
+    /**
      * A signed duration in seconds, with up to nine fractional digits and an `s` suffix (for example, `3s` or `-0.001s`).
      */
     private String duration;
     /**
-     * The file property
+     * file.url is the HLS master; dash_url is the DASH manifest over the same segments.
      */
     private File file;
     /**
@@ -82,6 +86,14 @@ public class Video implements Parsable {
         return this.codec;
     }
     /**
+     * Gets the dash_url property value. The dash_url property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDashUrl() {
+        return this.dashUrl;
+    }
+    /**
      * Gets the duration property value. A signed duration in seconds, with up to nine fractional digits and an `s` suffix (for example, `3s` or `-0.001s`).
      * @return a {@link String}
      */
@@ -95,9 +107,10 @@ public class Video implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("bitrate", (n) -> { this.setBitrate(n.getIntegerValue()); });
         deserializerMap.put("codec", (n) -> { this.setCodec(n.getStringValue()); });
+        deserializerMap.put("dash_url", (n) -> { this.setDashUrl(n.getStringValue()); });
         deserializerMap.put("duration", (n) -> { this.setDuration(n.getStringValue()); });
         deserializerMap.put("file", (n) -> { this.setFile(n.getObjectValue(File::createFromDiscriminatorValue)); });
         deserializerMap.put("framerate", (n) -> { this.setFramerate(n.getStringValue()); });
@@ -110,7 +123,7 @@ public class Video implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the file property value. The file property
+     * Gets the file property value. file.url is the HLS master; dash_url is the DASH manifest over the same segments.
      * @return a {@link File}
      */
     @jakarta.annotation.Nullable
@@ -181,6 +194,7 @@ public class Video implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeIntegerValue("bitrate", this.getBitrate());
         writer.writeStringValue("codec", this.getCodec());
+        writer.writeStringValue("dash_url", this.getDashUrl());
         writer.writeStringValue("duration", this.getDuration());
         writer.writeObjectValue("file", this.getFile());
         writer.writeStringValue("framerate", this.getFramerate());
@@ -206,6 +220,13 @@ public class Video implements Parsable {
         this.codec = value;
     }
     /**
+     * Sets the dash_url property value. The dash_url property
+     * @param value Value to set for the dash_url property.
+     */
+    public void setDashUrl(@jakarta.annotation.Nullable final String value) {
+        this.dashUrl = value;
+    }
+    /**
      * Sets the duration property value. A signed duration in seconds, with up to nine fractional digits and an `s` suffix (for example, `3s` or `-0.001s`).
      * @param value Value to set for the duration property.
      */
@@ -213,7 +234,7 @@ public class Video implements Parsable {
         this.duration = value;
     }
     /**
-     * Sets the file property value. The file property
+     * Sets the file property value. file.url is the HLS master; dash_url is the DASH manifest over the same segments.
      * @param value Value to set for the file property.
      */
     public void setFile(@jakarta.annotation.Nullable final File value) {

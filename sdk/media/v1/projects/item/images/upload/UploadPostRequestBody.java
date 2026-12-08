@@ -17,6 +17,10 @@ public class UploadPostRequestBody implements Parsable {
      */
     private String orgId;
     /**
+     * Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     */
+    private String size;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link UploadPostRequestBody}
@@ -32,9 +36,10 @@ public class UploadPostRequestBody implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("org_id", (n) -> { this.setOrgId(n.getStringValue()); });
+        deserializerMap.put("size", (n) -> { this.setSize(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -54,6 +59,14 @@ public class UploadPostRequestBody implements Parsable {
         return this.orgId;
     }
     /**
+     * Gets the size property value. Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSize() {
+        return this.size;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -61,6 +74,7 @@ public class UploadPostRequestBody implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("org_id", this.getOrgId());
+        writer.writeStringValue("size", this.getSize());
     }
     /**
      * Sets the name property value. The name property
@@ -75,5 +89,12 @@ public class UploadPostRequestBody implements Parsable {
      */
     public void setOrgId(@jakarta.annotation.Nullable final String value) {
         this.orgId = value;
+    }
+    /**
+     * Sets the size property value. Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     * @param value Value to set for the size property.
+     */
+    public void setSize(@jakarta.annotation.Nullable final String value) {
+        this.size = value;
     }
 }

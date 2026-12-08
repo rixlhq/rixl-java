@@ -3,6 +3,7 @@ package com.rixl.sdk.media.v1.projects.item;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
 import com.rixl.sdk.media.v1.projects.item.images.ImagesRequestBuilder;
+import com.rixl.sdk.media.v1.projects.item.uploads.UploadsRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.VideosRequestBuilder;
 import java.util.HashMap;
 import java.util.Objects;
@@ -18,6 +19,14 @@ public class WithProjectItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ImagesRequestBuilder images() {
         return new ImagesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The uploads property
+     * @return a {@link UploadsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public UploadsRequestBuilder uploads() {
+        return new UploadsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The videos property

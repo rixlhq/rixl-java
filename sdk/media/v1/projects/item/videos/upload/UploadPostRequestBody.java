@@ -18,6 +18,14 @@ public class UploadPostRequestBody implements Parsable {
      */
     private String orgId;
     /**
+     * Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+     */
+    private String posterSize;
+    /**
+     * Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     */
+    private String size;
+    /**
      * The video_quality property
      */
     private VideoQuality videoQuality;
@@ -37,9 +45,11 @@ public class UploadPostRequestBody implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("org_id", (n) -> { this.setOrgId(n.getStringValue()); });
+        deserializerMap.put("poster_size", (n) -> { this.setPosterSize(n.getStringValue()); });
+        deserializerMap.put("size", (n) -> { this.setSize(n.getStringValue()); });
         deserializerMap.put("video_quality", (n) -> { this.setVideoQuality(n.getEnumValue(VideoQuality::forValue)); });
         return deserializerMap;
     }
@@ -60,6 +70,22 @@ public class UploadPostRequestBody implements Parsable {
         return this.orgId;
     }
     /**
+     * Gets the poster_size property value. Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPosterSize() {
+        return this.posterSize;
+    }
+    /**
+     * Gets the size property value. Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSize() {
+        return this.size;
+    }
+    /**
      * Gets the video_quality property value. The video_quality property
      * @return a {@link VideoQuality}
      */
@@ -75,6 +101,8 @@ public class UploadPostRequestBody implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("org_id", this.getOrgId());
+        writer.writeStringValue("poster_size", this.getPosterSize());
+        writer.writeStringValue("size", this.getSize());
         writer.writeEnumValue("video_quality", this.getVideoQuality());
     }
     /**
@@ -90,6 +118,20 @@ public class UploadPostRequestBody implements Parsable {
      */
     public void setOrgId(@jakarta.annotation.Nullable final String value) {
         this.orgId = value;
+    }
+    /**
+     * Sets the poster_size property value. Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+     * @param value Value to set for the poster_size property.
+     */
+    public void setPosterSize(@jakarta.annotation.Nullable final String value) {
+        this.posterSize = value;
+    }
+    /**
+     * Sets the size property value. Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+     * @param value Value to set for the size property.
+     */
+    public void setSize(@jakarta.annotation.Nullable final String value) {
+        this.size = value;
     }
     /**
      * Sets the video_quality property value. The video_quality property

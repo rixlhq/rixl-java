@@ -19,6 +19,10 @@ public class Project implements Parsable {
      */
     private String customDomain;
     /**
+     * Ownership and activation state of custom_domain; unset when no domain is configured.
+     */
+    private CustomDomainStatus customDomainStatus;
+    /**
      * The id property
      */
     private String id;
@@ -69,14 +73,23 @@ public class Project implements Parsable {
         return this.customDomain;
     }
     /**
+     * Gets the custom_domain_status property value. Ownership and activation state of custom_domain; unset when no domain is configured.
+     * @return a {@link CustomDomainStatus}
+     */
+    @jakarta.annotation.Nullable
+    public CustomDomainStatus getCustomDomainStatus() {
+        return this.customDomainStatus;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("created_at", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("custom_domain", (n) -> { this.setCustomDomain(n.getStringValue()); });
+        deserializerMap.put("custom_domain_status", (n) -> { this.setCustomDomainStatus(n.getObjectValue(CustomDomainStatus::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("org_id", (n) -> { this.setOrgId(n.getStringValue()); });
@@ -141,6 +154,7 @@ public class Project implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeOffsetDateTimeValue("created_at", this.getCreatedAt());
         writer.writeStringValue("custom_domain", this.getCustomDomain());
+        writer.writeObjectValue("custom_domain_status", this.getCustomDomainStatus());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("org_id", this.getOrgId());
@@ -161,6 +175,13 @@ public class Project implements Parsable {
      */
     public void setCustomDomain(@jakarta.annotation.Nullable final String value) {
         this.customDomain = value;
+    }
+    /**
+     * Sets the custom_domain_status property value. Ownership and activation state of custom_domain; unset when no domain is configured.
+     * @param value Value to set for the custom_domain_status property.
+     */
+    public void setCustomDomainStatus(@jakarta.annotation.Nullable final CustomDomainStatus value) {
+        this.customDomainStatus = value;
     }
     /**
      * Sets the id property value. The id property

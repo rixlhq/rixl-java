@@ -10,6 +10,7 @@ import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import com.rixl.sdk.models.Error;
 import com.rixl.sdk.models.project.v1.Project;
+import com.rixl.sdk.organizations.item.projects.v1.item.customdomain.verify.VerifyRequestBuilder;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +20,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CustomDomainRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The verify property
+     * @return a {@link VerifyRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public VerifyRequestBuilder verify() {
+        return new VerifyRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Instantiates a new {@link CustomDomainRequestBuilder} and sets the default values.
      * @param pathParameters Path parameters for the request

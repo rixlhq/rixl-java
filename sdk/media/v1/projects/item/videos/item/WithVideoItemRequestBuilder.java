@@ -10,6 +10,7 @@ import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import com.rixl.sdk.media.v1.projects.item.videos.item.audiotracks.AudioTracksRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.chapters.ChaptersRequestBuilder;
+import com.rixl.sdk.media.v1.projects.item.videos.item.poster.PosterRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.subtitles.SubtitlesRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.upload.UploadRequestBuilder;
 import com.rixl.sdk.media.v1.projects.item.videos.item.visibility.VisibilityRequestBuilder;
@@ -39,6 +40,14 @@ public class WithVideoItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ChaptersRequestBuilder chapters() {
         return new ChaptersRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The poster property
+     * @return a {@link PosterRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PosterRequestBuilder poster() {
+        return new PosterRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The subtitles property
