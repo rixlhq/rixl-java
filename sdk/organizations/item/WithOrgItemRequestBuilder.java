@@ -2,6 +2,7 @@ package com.rixl.sdk.organizations.item;
 
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
+import com.rixl.sdk.organizations.item.activity.ActivityRequestBuilder;
 import com.rixl.sdk.organizations.item.apikeys.ApiKeysRequestBuilder;
 import com.rixl.sdk.organizations.item.projects.ProjectsRequestBuilder;
 import java.util.HashMap;
@@ -11,6 +12,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class WithOrgItemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The activity property
+     * @return a {@link ActivityRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ActivityRequestBuilder activity() {
+        return new ActivityRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * The apiKeys property
      * @return a {@link ApiKeysRequestBuilder}
