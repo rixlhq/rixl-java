@@ -15,6 +15,7 @@ import com.rixl.sdk.billing.v1.setupintent.SetupIntentRequestBuilder;
 import com.rixl.sdk.billing.v1.storageusage.StorageUsageRequestBuilder;
 import com.rixl.sdk.billing.v1.subscription.SubscriptionRequestBuilder;
 import com.rixl.sdk.billing.v1.tax.TaxRequestBuilder;
+import com.rixl.sdk.billing.v1.usagestatus.UsageStatusRequestBuilder;
 import java.util.HashMap;
 import java.util.Objects;
 /**
@@ -125,6 +126,14 @@ public class V1RequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public TaxRequestBuilder tax() {
         return new TaxRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The usageStatus property
+     * @return a {@link UsageStatusRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public UsageStatusRequestBuilder usageStatus() {
+        return new UsageStatusRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link V1RequestBuilder} and sets the default values.
