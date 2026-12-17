@@ -25,6 +25,10 @@ public class AnalyticsEvent implements Parsable {
      */
     private ErrorEvent error;
     /**
+     * Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
+     */
+    private String eventId;
+    /**
      * The interaction property
      */
     private InteractionEvent interaction;
@@ -71,15 +75,24 @@ public class AnalyticsEvent implements Parsable {
         return this.error;
     }
     /**
+     * Gets the event_id property value. Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getEventId() {
+        return this.eventId;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("content_view", (n) -> { this.setContentView(n.getObjectValue(ContentViewEvent::createFromDiscriminatorValue)); });
         deserializerMap.put("engagement", (n) -> { this.setEngagement(n.getObjectValue(EngagementEvent::createFromDiscriminatorValue)); });
         deserializerMap.put("error", (n) -> { this.setError(n.getObjectValue(ErrorEvent::createFromDiscriminatorValue)); });
+        deserializerMap.put("event_id", (n) -> { this.setEventId(n.getStringValue()); });
         deserializerMap.put("interaction", (n) -> { this.setInteraction(n.getObjectValue(InteractionEvent::createFromDiscriminatorValue)); });
         deserializerMap.put("session_start", (n) -> { this.setSessionStart(n.getObjectValue(SessionStartEvent::createFromDiscriminatorValue)); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getOffsetDateTimeValue()); });
@@ -118,6 +131,7 @@ public class AnalyticsEvent implements Parsable {
         writer.writeObjectValue("content_view", this.getContentView());
         writer.writeObjectValue("engagement", this.getEngagement());
         writer.writeObjectValue("error", this.getError());
+        writer.writeStringValue("event_id", this.getEventId());
         writer.writeObjectValue("interaction", this.getInteraction());
         writer.writeObjectValue("session_start", this.getSessionStart());
         writer.writeOffsetDateTimeValue("timestamp", this.getTimestamp());
@@ -142,6 +156,13 @@ public class AnalyticsEvent implements Parsable {
      */
     public void setError(@jakarta.annotation.Nullable final ErrorEvent value) {
         this.error = value;
+    }
+    /**
+     * Sets the event_id property value. Client-generated UUID that identifies this event across retries. Generate it once when the event is created and reuse it on every attempt. Must be unique within a batch.
+     * @param value Value to set for the event_id property.
+     */
+    public void setEventId(@jakarta.annotation.Nullable final String value) {
+        this.eventId = value;
     }
     /**
      * Sets the interaction property value. The interaction property
