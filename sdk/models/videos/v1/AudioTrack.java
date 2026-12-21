@@ -25,6 +25,10 @@ public class AudioTrack implements Parsable {
      */
     private String languageCode;
     /**
+     * The video&apos;s own audio, which cannot be deleted.
+     */
+    private Boolean original;
+    /**
      * The video_id property
      */
     private String videoId;
@@ -52,11 +56,12 @@ public class AudioTrack implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("codec", (n) -> { this.setCodec(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("language_code", (n) -> { this.setLanguageCode(n.getStringValue()); });
+        deserializerMap.put("original", (n) -> { this.setOriginal(n.getBooleanValue()); });
         deserializerMap.put("video_id", (n) -> { this.setVideoId(n.getStringValue()); });
         return deserializerMap;
     }
@@ -85,6 +90,14 @@ public class AudioTrack implements Parsable {
         return this.languageCode;
     }
     /**
+     * Gets the original property value. The video&apos;s own audio, which cannot be deleted.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getOriginal() {
+        return this.original;
+    }
+    /**
      * Gets the video_id property value. The video_id property
      * @return a {@link String}
      */
@@ -102,6 +115,7 @@ public class AudioTrack implements Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("label", this.getLabel());
         writer.writeStringValue("language_code", this.getLanguageCode());
+        writer.writeBooleanValue("original", this.getOriginal());
         writer.writeStringValue("video_id", this.getVideoId());
     }
     /**
@@ -131,6 +145,13 @@ public class AudioTrack implements Parsable {
      */
     public void setLanguageCode(@jakarta.annotation.Nullable final String value) {
         this.languageCode = value;
+    }
+    /**
+     * Sets the original property value. The video&apos;s own audio, which cannot be deleted.
+     * @param value Value to set for the original property.
+     */
+    public void setOriginal(@jakarta.annotation.Nullable final Boolean value) {
+        this.original = value;
     }
     /**
      * Sets the video_id property value. The video_id property
