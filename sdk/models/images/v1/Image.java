@@ -15,6 +15,10 @@ public class Image implements Parsable {
      */
     private Boolean attachedToVideo;
     /**
+     * Responsive candidates, empty until the image is ready.
+     */
+    private ImageDelivery delivery;
+    /**
      * The file property
      */
     private File file;
@@ -57,13 +61,22 @@ public class Image implements Parsable {
         return this.attachedToVideo;
     }
     /**
+     * Gets the delivery property value. Responsive candidates, empty until the image is ready.
+     * @return a {@link ImageDelivery}
+     */
+    @jakarta.annotation.Nullable
+    public ImageDelivery getDelivery() {
+        return this.delivery;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("attached_to_video", (n) -> { this.setAttachedToVideo(n.getBooleanValue()); });
+        deserializerMap.put("delivery", (n) -> { this.setDelivery(n.getObjectValue(ImageDelivery::createFromDiscriminatorValue)); });
         deserializerMap.put("file", (n) -> { this.setFile(n.getObjectValue(File::createFromDiscriminatorValue)); });
         deserializerMap.put("height", (n) -> { this.setHeight(n.getIntegerValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -127,6 +140,7 @@ public class Image implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("attached_to_video", this.getAttachedToVideo());
+        writer.writeObjectValue("delivery", this.getDelivery());
         writer.writeObjectValue("file", this.getFile());
         writer.writeIntegerValue("height", this.getHeight());
         writer.writeStringValue("id", this.getId());
@@ -140,6 +154,13 @@ public class Image implements Parsable {
      */
     public void setAttachedToVideo(@jakarta.annotation.Nullable final Boolean value) {
         this.attachedToVideo = value;
+    }
+    /**
+     * Sets the delivery property value. Responsive candidates, empty until the image is ready.
+     * @param value Value to set for the delivery property.
+     */
+    public void setDelivery(@jakarta.annotation.Nullable final ImageDelivery value) {
+        this.delivery = value;
     }
     /**
      * Sets the file property value. The file property
