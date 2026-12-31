@@ -48,6 +48,18 @@ public class Video implements Parsable {
      */
     private String id;
     /**
+     * width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+     */
+    private String outputCodec;
+    /**
+     * The output_height property
+     */
+    private Integer outputHeight;
+    /**
+     * The output_width property
+     */
+    private Integer outputWidth;
+    /**
      * The poster property
      */
     private Image poster;
@@ -107,7 +119,7 @@ public class Video implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("bitrate", (n) -> { this.setBitrate(n.getIntegerValue()); });
         deserializerMap.put("codec", (n) -> { this.setCodec(n.getStringValue()); });
         deserializerMap.put("dash_url", (n) -> { this.setDashUrl(n.getStringValue()); });
@@ -117,6 +129,9 @@ public class Video implements Parsable {
         deserializerMap.put("hdr", (n) -> { this.setHdr(n.getBooleanValue()); });
         deserializerMap.put("height", (n) -> { this.setHeight(n.getIntegerValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("output_codec", (n) -> { this.setOutputCodec(n.getStringValue()); });
+        deserializerMap.put("output_height", (n) -> { this.setOutputHeight(n.getIntegerValue()); });
+        deserializerMap.put("output_width", (n) -> { this.setOutputWidth(n.getIntegerValue()); });
         deserializerMap.put("poster", (n) -> { this.setPoster(n.getObjectValue(Image::createFromDiscriminatorValue)); });
         deserializerMap.put("visibility", (n) -> { this.setVisibility(n.getEnumValue(Visibility::forValue)); });
         deserializerMap.put("width", (n) -> { this.setWidth(n.getIntegerValue()); });
@@ -163,6 +178,30 @@ public class Video implements Parsable {
         return this.id;
     }
     /**
+     * Gets the output_codec property value. width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getOutputCodec() {
+        return this.outputCodec;
+    }
+    /**
+     * Gets the output_height property value. The output_height property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getOutputHeight() {
+        return this.outputHeight;
+    }
+    /**
+     * Gets the output_width property value. The output_width property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getOutputWidth() {
+        return this.outputWidth;
+    }
+    /**
      * Gets the poster property value. The poster property
      * @return a {@link Image}
      */
@@ -201,6 +240,9 @@ public class Video implements Parsable {
         writer.writeBooleanValue("hdr", this.getHdr());
         writer.writeIntegerValue("height", this.getHeight());
         writer.writeStringValue("id", this.getId());
+        writer.writeStringValue("output_codec", this.getOutputCodec());
+        writer.writeIntegerValue("output_height", this.getOutputHeight());
+        writer.writeIntegerValue("output_width", this.getOutputWidth());
         writer.writeObjectValue("poster", this.getPoster());
         writer.writeEnumValue("visibility", this.getVisibility());
         writer.writeIntegerValue("width", this.getWidth());
@@ -267,6 +309,27 @@ public class Video implements Parsable {
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the output_codec property value. width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+     * @param value Value to set for the output_codec property.
+     */
+    public void setOutputCodec(@jakarta.annotation.Nullable final String value) {
+        this.outputCodec = value;
+    }
+    /**
+     * Sets the output_height property value. The output_height property
+     * @param value Value to set for the output_height property.
+     */
+    public void setOutputHeight(@jakarta.annotation.Nullable final Integer value) {
+        this.outputHeight = value;
+    }
+    /**
+     * Sets the output_width property value. The output_width property
+     * @param value Value to set for the output_width property.
+     */
+    public void setOutputWidth(@jakarta.annotation.Nullable final Integer value) {
+        this.outputWidth = value;
     }
     /**
      * Sets the poster property value. The poster property
